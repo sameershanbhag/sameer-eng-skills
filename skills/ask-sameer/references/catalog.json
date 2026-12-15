@@ -10,6 +10,13 @@
       "notFor": "Installing or updating. That is the sameer-eng-skills command."
     },
     {
+      "name": "help-me-understand",
+      "version": "0.1.0",
+      "summary": "A concept or a codebase, explained in a fixed structure.",
+      "when": "You ask what something is, how it works, or to explain a repo you did not write.",
+      "notFor": "Debugging a specific failure, reviewing code, or writing new code."
+    },
+    {
       "name": "humanizer",
       "version": "0.1.1",
       "summary": "Rewrite a reply so it reads like a person wrote it.",
