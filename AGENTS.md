@@ -28,6 +28,7 @@ Skills so far:
 - `humanizer`: prose rules. Every other skill applies it as its last step.
 - `help-me-understand`: explains a concept or a repo in a fixed five-section shape.
 - `improve-this-module`: diagnoses and reshapes a module around a smaller interface, test-first.
+- `spec-this-out`: turns requirements into a spec under `.agent-notes/spec/`. Manual only; the agent never picks it up by itself.
 
 ## How the installer works
 
@@ -79,6 +80,7 @@ Skill names are the sentence a user would say: `help-me-understand`, `improve-th
    description: <one paragraph>
    ---
    ```
+   One exception. A skill the user must name, which the agent should never pick up on its own, adds `disable-model-invocation: true` as a third key. Claude Code honours it. Cursor and Copilot do not, so the description must also say "only runs when the user names it". `spec-this-out` is the example.
    The description is what makes the skill trigger, so it carries the work. Pattern used by every skill here: what it does in one sentence, then "Use when the user ..." with the literal phrases people say in quotes, then "Not for ..." naming the neighbours it should not steal from. Keep it under about 90 words.
 
 4. **Write the body.** Conventions the existing skills share:

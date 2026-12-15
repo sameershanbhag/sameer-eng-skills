@@ -29,6 +29,13 @@
       "summary": "Reshape code so callers know less and get more, with tests at the new interface.",
       "when": "You point at a file or feature and say improve this, clean this up, make it testable, or ask where something should live.",
       "notFor": "Fixing a named bug, performance work, or reviewing a diff."
+    },
+    {
+      "name": "spec-this-out",
+      "version": "0.1.0",
+      "summary": "Requirements in, a thorough engineering spec out, grounded in your repo.",
+      "when": "You name it. You have a Confluence page, a doc, a ticket or an idea and want the spec code will be written from.",
+      "notFor": "Writing code, creating tickets, or explaining an existing system. It never runs unless you ask for it."
     }
   ]
 }

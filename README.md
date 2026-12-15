@@ -19,6 +19,7 @@ Check what you want. Nothing is written until you answer yes. Run the same comma
 | `ask-sameer` | Tells you what is in the catalog, what is installed, and which skill fits a job. |
 | `help-me-understand` | Explains a concept from current docs, or a repo from its code and infra files, in a fixed structure. |
 | `improve-this-module` | Diagnoses a module's shape, proposes a smaller interface with more behind it, and makes the change test-first after you say yes. |
+| `spec-this-out` | Turns requirements, or an interview when there are none, into a thorough spec under `.agent-notes/spec/`, grounded in your repo. Only runs when you name it. |
 | `humanizer` | Rewrites a reply so it reads like a person wrote it. Every other skill runs through it last. |
 
 Skills install to `~/.sameer-skills/skills` and are linked into Claude, Copilot, Cursor and Codex if their config folders exist.
