@@ -12,4 +12,15 @@ node bin/cli.mjs
 
 Check what you want. Nothing is written until you answer yes. Run the same command again later. It shows what changed and waits.
 
-Phase 1 ships `ask-sameer` and `humanizer`. Other skills run their reply through `humanizer` before you see it.
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `ask-sameer` | Tells you what is in the catalog, what is installed, and which skill fits a job. |
+| `help-me-understand` | Explains a concept from current docs, or a repo from its code and infra files, in a fixed structure. |
+| `improve-this-module` | Diagnoses a module's shape, proposes a smaller interface with more behind it, and makes the change test-first after you say yes. |
+| `humanizer` | Rewrites a reply so it reads like a person wrote it. Every other skill runs through it last. |
+
+Skills install to `~/.sameer-skills/skills` and are linked into Claude, Copilot, Cursor and Codex if their config folders exist.
+
+For how the installer works and how to add a skill, read `AGENTS.md`.

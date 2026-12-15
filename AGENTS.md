@@ -114,7 +114,9 @@ Skill names are the sentence a user would say: `help-me-understand`, `improve-th
 
 8. **Bump versions** when changing an existing skill: its `version` in both catalogs. The content hash drives "update" detection regardless, but the version is what the user sees in state.json.
 
-9. **Commit** one skill per commit. Subject in the imperative, like "Add the improve-this-module skill." Body says what the skill does in two or three lines. No AI attribution trailers in this repo.
+9. **Update README.md** before every commit, not just skill commits. Check the skills table, the install path and anything else the change touched. If nothing there changed, say so in your head and move on, but look.
+
+10. **Commit** one skill per commit. Subject in the imperative, like "Add the improve-this-module skill." Body says what the skill does in two or three lines. No AI attribution trailers in this repo.
 
 ## Things not to do
 
