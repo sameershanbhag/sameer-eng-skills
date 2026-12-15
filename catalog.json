@@ -22,6 +22,13 @@
       "summary": "Rewrite a reply so it reads like a person wrote it.",
       "when": "Any other skill is about to show text, or you ask to humanize something that sounds like a chatbot.",
       "notFor": "Inventing facts, resumes, or cover letters the job tracker already generated."
+    },
+    {
+      "name": "improve-this-module",
+      "version": "0.1.0",
+      "summary": "Reshape code so callers know less and get more, with tests at the new interface.",
+      "when": "You point at a file or feature and say improve this, clean this up, make it testable, or ask where something should live.",
+      "notFor": "Fixing a named bug, performance work, or reviewing a diff."
     }
   ]
 }
