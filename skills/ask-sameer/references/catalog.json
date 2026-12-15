@@ -31,6 +31,13 @@
       "notFor": "Fixing a named bug, performance work, or reviewing a diff."
     },
     {
+      "name": "save-this-session",
+      "version": "0.1.0",
+      "summary": "A hand-off note for the session you are ending: session id, where the transcript lives, the command to resume it, and what is next.",
+      "when": "You name it. You are done for now and want to pick this exact session back up later, in Claude Code, Copilot, Codex or Cursor.",
+      "notFor": "Committing, stashing, or changing code. It records the state and never runs unless you ask for it."
+    },
+    {
       "name": "spec-this-out",
       "version": "0.1.0",
       "summary": "Requirements in, a thorough engineering spec out, grounded in your repo.",
