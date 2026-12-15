@@ -17,6 +17,7 @@ Check what you want. Nothing is written until you answer yes. Run the same comma
 | Skill | What it does |
 |---|---|
 | `ask-sameer` | Tells you what is in the catalog, what is installed, and which skill fits a job. |
+| `explain-that-again` | Says the last answer again in Simplified Technical English, then as a diagram, then as an HTML page, one rung per run. Only runs when you name it. |
 | `help-me-understand` | Explains a concept from current docs, or a repo from its code and infra files, in a fixed structure. |
 | `improve-this-module` | Diagnoses a module's shape, proposes a smaller interface with more behind it, and makes the change test-first after you say yes. |
 | `save-this-session` | Writes a hand-off note with the session id, transcript path and resume command for Claude Code, Copilot, Codex or Cursor, plus what was done and what is next. Only runs when you name it. |

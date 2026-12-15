@@ -10,6 +10,13 @@
       "notFor": "Installing or updating. That is the sameer-eng-skills command."
     },
     {
+      "name": "explain-that-again",
+      "version": "0.1.0",
+      "summary": "The same answer again in a form you can take in: Simplified Technical English, then a diagram, then an HTML page.",
+      "when": "You name it. The AI said something and you did not follow it. Run it again and it climbs one rung.",
+      "notFor": "A new question, debugging, or code. It never runs unless you ask for it."
+    },
+    {
       "name": "help-me-understand",
       "version": "0.1.0",
       "summary": "A concept or a codebase, explained in a fixed structure.",
