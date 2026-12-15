@@ -1,0 +1,14 @@
+{
+  "name": "sameer-eng-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Install Sameer skills. A re-run asks before it changes anything.",
+  "type": "module",
+  "bin": {
+    "sameer-eng-skills": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

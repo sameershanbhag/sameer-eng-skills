@@ -1,0 +1,20 @@
+{
+  "package": "sameer-eng-skills",
+  "install": "npx sameer-eng-skills",
+  "skills": [
+    {
+      "name": "ask-sameer",
+      "version": "0.1.0",
+      "summary": "What you can install, and what is already there.",
+      "when": "You ask which skill fits, what is available, or what is already installed.",
+      "notFor": "Installing or updating. That is the sameer-eng-skills command."
+    },
+    {
+      "name": "humanizer",
+      "version": "0.1.1",
+      "summary": "Rewrite a reply so it reads like a person wrote it.",
+      "when": "Any other skill is about to show text, or you ask to humanize something that sounds like a chatbot.",
+      "notFor": "Inventing facts, resumes, or cover letters the job tracker already generated."
+    }
+  ]
+}
