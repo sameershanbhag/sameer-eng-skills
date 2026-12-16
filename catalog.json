@@ -10,6 +10,13 @@
       "notFor": "Installing or updating. That is the sameer-eng-skills command."
     },
     {
+      "name": "debloat-this-pr",
+      "version": "0.1.0",
+      "summary": "Strip AI slop out of a pull request with ten KISS rules, without changing what the code does.",
+      "when": "You name it. A PR an AI helped write is twice the size it should be and you want it readable before review.",
+      "notFor": "Finding bugs, redesigning a module, or committing and pushing for you. It never runs unless you ask for it."
+    },
+    {
       "name": "explain-that-again",
       "version": "0.1.0",
       "summary": "The same answer again in a form you can take in: Simplified Technical English, then a diagram, then an HTML page.",
