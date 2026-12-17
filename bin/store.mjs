@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { access, cp, mkdir, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
+import { access, cp, lstat, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +36,15 @@ const AGENTS = [
 async function exists(target) {
   try {
     await access(target);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function present(target) {
+  try {
+    await lstat(target);
     return true;
   } catch {
     return false;
@@ -115,6 +124,17 @@ async function installedHash(name) {
   return hashes.every((hash) => hash === hashes[0]) ? hashes[0] : `mixed:${hashes.join(",")}`;
 }
 
+// Detected agents that have no copy or link of an installed skill, for example
+// after a link failed or an agent was set up later.
+async function unlinkedAgents(name) {
+  if (!(await present(canonicalDir(name)))) return [];
+  const missing = [];
+  for (const agent of await detectAgents()) {
+    if (!(await present(path.join(agent.skillsDir, name)))) missing.push(agent.label);
+  }
+  return missing;
+}
+
 export async function classifySkills(catalog) {
   const state = await readState();
   const rows = [];
@@ -128,13 +148,13 @@ export async function classifySkills(catalog) {
     if (diskHash && recorded && diskHash !== recorded.hash) {
       rows.push({ ...base, kind: "choice", note: "replaces your edits", replacesEdits: true });
     } else if (diskHash && recorded && diskHash === recorded.hash && diskHash === packageHash) {
-      rows.push({ ...base, kind: "kept" });
+      rows.push(await keptOrLink(base));
     } else if (diskHash && recorded && diskHash === recorded.hash && diskHash !== packageHash) {
       rows.push({ ...base, kind: "choice", note: "update" });
     } else if (!diskHash) {
       rows.push({ ...base, kind: "choice", note: "new" });
     } else if (diskHash === packageHash) {
-      rows.push({ ...base, kind: "kept" });
+      rows.push(await keptOrLink(base));
     } else {
       rows.push({ ...base, kind: "choice", note: "replaces your edits", replacesEdits: true });
     }
@@ -142,42 +162,87 @@ export async function classifySkills(catalog) {
   return rows;
 }
 
-async function linkAgent(agent, name, canonical) {
-  await mkdir(agent.skillsDir, { recursive: true });
-  const dest = path.join(agent.skillsDir, name);
-  await rm(dest, { recursive: true, force: true });
+// Replace dest without a moment where a failure leaves nothing there.
+// fill(staged) builds the new content beside dest. Only once that has worked
+// is the old content moved aside, and it is moved back if the swap fails.
+async function replaceDir(dest, fill) {
+  const parent = path.dirname(dest);
+  const staged = path.join(parent, `.${path.basename(dest)}.new`);
+  const backup = path.join(parent, `.${path.basename(dest)}.old`);
+  await mkdir(parent, { recursive: true });
+  // A run that was killed mid-swap leaves the old content under the backup name. Put it back.
+  if (!(await present(dest)) && (await present(backup))) await rename(backup, dest);
+  await rm(staged, { recursive: true, force: true });
+  let result;
   try {
-    await symlink(canonical, dest);
-    return "link";
-  } catch {
-    await cp(canonical, dest, { recursive: true });
-    return "copy";
+    result = await fill(staged);
+  } catch (err) {
+    await rm(staged, { recursive: true, force: true }).catch(() => {});
+    throw err;
   }
+  const had = await present(dest);
+  if (had) {
+    await rm(backup, { recursive: true, force: true });
+    await rename(dest, backup);
+  }
+  try {
+    await rename(staged, dest);
+  } catch (err) {
+    if (had) await rename(backup, dest).catch(() => {});
+    await rm(staged, { recursive: true, force: true }).catch(() => {});
+    throw err;
+  }
+  if (had) await rm(backup, { recursive: true, force: true }).catch(() => {});
+  return result;
+}
+
+async function keptOrLink(base) {
+  const missing = await unlinkedAgents(base.name);
+  if (missing.length === 0) return { ...base, kind: "kept" };
+  return { ...base, kind: "choice", note: `link into ${missing.join(" and ")}` };
+}
+
+async function linkAgent(agent, name, canonical) {
+  return replaceDir(path.join(agent.skillsDir, name), async (staged) => {
+    try {
+      await symlink(canonical, staged);
+      return "link";
+    } catch {
+      await cp(canonical, staged, { recursive: true });
+      return "copy";
+    }
+  });
 }
 
 export async function installSkills(names) {
   const catalog = await loadCatalog();
   const selected = catalog.skills.filter((skill) => names.includes(skill.name));
+  const unknown = names.filter((name) => !selected.some((skill) => skill.name === name));
+  if (unknown.length) throw new Error(`Not in the catalog: ${unknown.join(", ")}`);
   const agents = await detectAgents();
   const state = await readState();
   const installed = [];
+  const unlinked = [];
   for (const skill of selected) {
     const source = path.join(root, "skills", skill.name);
     const dest = canonicalDir(skill.name);
-    await rm(dest, { recursive: true, force: true });
-    await mkdir(path.dirname(dest), { recursive: true });
-    await cp(source, dest, { recursive: true });
-    const hash = await hashDir(dest);
+    await replaceDir(dest, (staged) => cp(source, staged, { recursive: true }));
+    // Record the copy as soon as it is on disk. A link that fails below must not
+    // leave state.json describing the old copy.
+    state.skills[skill.name] = { version: skill.version, hash: await hashDir(dest) };
+    await writeState(state);
     const links = [];
     for (const agent of agents) {
-      const mode = await linkAgent(agent, skill.name, dest);
-      links.push({ id: agent.id, label: agent.label, mode });
+      try {
+        const mode = await linkAgent(agent, skill.name, dest);
+        links.push({ id: agent.id, label: agent.label, mode });
+      } catch (err) {
+        unlinked.push(`${skill.name} into ${agent.label} (${err.code || err.message})`);
+      }
     }
-    state.skills[skill.name] = { version: skill.version, hash };
     installed.push({ name: skill.name, links });
   }
-  await writeState(state);
-  await writeFile(path.join(skillsRoot(), "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
+  if (unlinked.length) throw new Error(`Saved, but could not link ${unlinked.join(", ")}.`);
   return { installed, agents };
 }
 
