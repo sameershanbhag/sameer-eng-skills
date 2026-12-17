@@ -28,6 +28,10 @@ Skills so far:
 - `humanizer`: prose rules. Every other skill applies it as its last step.
 - `help-me-understand`: explains a concept or a repo in a fixed five-section shape.
 - `improve-this-module`: diagnoses and reshapes a module around a smaller interface, test-first.
+- `debloat-this-pr`: strips AI slop out of a PR with ten KISS rules, behaviour unchanged. Manual only.
+- `explain-that-again`: says the last answer again in Simplified Technical English, then a diagram, then an HTML page. Manual only.
+- `save-this-session`: writes a hand-off note with the session id and the resume command. Manual only.
+- `sharpen-this-prompt`: rewrites a task prompt to ask for deeper work without adding scope. Manual only.
 - `spec-this-out`: turns requirements into a spec under `.agent-notes/spec/`. Manual only; the agent never picks it up by itself.
 
 ## How the installer works

@@ -52,6 +52,13 @@
       "notFor": "Committing, stashing, or changing code. It records the state and never runs unless you ask for it."
     },
     {
+      "name": "sharpen-this-prompt",
+      "version": "0.1.0",
+      "summary": "Your prompt rewritten to ask for deeper work: the primary sources, the named methods and the proof an expert would want, with no extra scope.",
+      "when": "You name it. You are about to hand an agent a task and suspect the prompt will get a shallow answer.",
+      "notFor": "Running the task, writing a full spec, or polishing how text reads. It never runs unless you ask for it."
+    },
+    {
       "name": "spec-this-out",
       "version": "0.1.0",
       "summary": "Requirements in, a thorough engineering spec out, grounded in your repo.",
