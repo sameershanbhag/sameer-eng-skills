@@ -64,6 +64,13 @@
       "summary": "Requirements in, a thorough engineering spec out, grounded in your repo.",
       "when": "You name it. You have a Confluence page, a doc, a ticket or an idea and want the spec code will be written from.",
       "notFor": "Writing code, creating tickets, or explaining an existing system. It never runs unless you ask for it."
+    },
+    {
+      "name": "unravel-this-project",
+      "version": "0.1.0",
+      "summary": "A map of every flow in code you did not write: each entry point traced hop by hop with file and line, one section and one diagram per flow. Or one function, with where its inputs come from and a worked example.",
+      "when": "You name it. You have landed in an unfamiliar codebase, a change is coming, and you want to see how it runs before deciding where the change goes.",
+      "notFor": "Explaining the stack or the setup, fixing a bug, or suggesting the change. It never runs unless you ask for it."
     }
   ]
 }
